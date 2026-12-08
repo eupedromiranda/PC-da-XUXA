@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC da Xuxa OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tela de Inicialização -->
+  <div id="boot-screen">
+    <div class="boot-box raised">
+      <div class="boot-logo">🌈 PC da Xuxa OS</div>
+      <p>Carregando alegria e 64MB de RAM...</p>
+      <div class="progress-bar sunken">
+        <div id="boot-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proteção de Tela -->
+  <div id="screensaver" aria-hidden="true">
+    <div class="screensaver-tip">Mexa o mouse ou clique para voltar</div>
+    <span>⭐</span>
+    <span>✦</span>
+    <span>🌈</span>
+    <span>★</span>
+    <span>💖</span>
+    <span>⭐</span>
+  </div>
+
+  <!-- Estrelas decorativas do fundo -->
+  <div class="bg-sparkles" aria-hidden="true">
+    <span>✦</span>
+    <span>★</span>
+    <span>✦</span>
+    <span>★</span>
+  </div>
+
+  <!-- Área de Trabalho -->
+  <main id="desktop">
+    <div class="icon-grid">
+      <div class="desktop-icon" data-open="win-sobre">
+        <div class="icon-box raised">⭐</div>
+        <span>Meu PC</span>
+      </div>
+      <div class="desktop-icon" data-open="win-recados">
+        <div class="icon-box raised">💌</div>
+        <span>Recadinhos</span>
+      </div>
+      <div class="desktop-icon" data-open="win-sorte">
+        <div class="icon-box raised">🔮</div>
+        <span>Sorte do Dia</span>
+      </div>
+      <div class="desktop-icon" data-open="win-jogo">
+        <div class="icon-box raised">🌟</div>
+        <span>Pegar Estrela</span>
+      </div>
+      <div class="desktop-icon" data-open="win-notas">
+        <div class="icon-box raised">📝</div>
+        <span>Diário</span>
+      </div>
+      <div class="desktop-icon" data-open="win-paint">
+        <div class="icon-box raised">🎨</div>
+        <span>Paint</span>
+      </div>
+      <div class="desktop-icon" data-open="win-lixeira">
+        <div class="icon-box raised">🗑️</div>
+        <span>Lixeira</span>
+      </div>
+    </div>
+
+    <!-- Janela: Meu PC -->
+    <section id="win-sobre" class="window raised" style="top: 40px; left: 210px; width: 340px;">
+      <div class="window-header">
+        <span>⭐ Meu PC da Xuxa</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-sobre" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-sobre" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <p style="margin: 0;"><strong>Sistema:</strong> XuxaOS 2000 Edition</p>
+        <p style="margin: 0;"><strong>Memória:</strong> 64MB de Pura Nostalgia</p>
+        <p style="margin: 0;"><strong>Som:</strong> Sintetizador Retrô Ativo 🔊</p>
+        <button type="button" id="btn-som-teste" class="btn-retro raised">Testar Som Mágico</button>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Recadinhos -->
+    <section id="win-recados" class="window raised" style="top: 70px; left: 250px; width: 340px;">
+      <div class="window-header">
+        <span>💌 Mural de Recadinhos</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-recados" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-recados" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div id="recado-box" class="sunken mini-card">Clique no botão para ler um recadinho!</div>
+        <button type="button" id="btn-novo-recado" class="btn-retro raised">💌 Novo Recadinho</button>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Sorte do Dia -->
+    <section id="win-sorte" class="window raised" style="top: 95px; left: 290px; width: 340px;">
+      <div class="window-header">
+        <span>🔮 Sorte do Dia</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-sorte" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-sorte" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div id="sorte-frase" class="sunken mini-card">Aperte o botão para ver sua previsão!</div>
+        <div id="sorte-extra" class="sorte-meta">Cor da sorte: ⭐ | Número: 00</div>
+        <button type="button" id="btn-sortear" class="btn-retro raised">✨ Tirar Sorte</button>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Jogo Pegar Estrela -->
+    <section id="win-jogo" class="window raised" style="top: 65px; left: 320px; width: 360px;">
+      <div class="window-header">
+        <span>🌟 Pegar Estrela</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-jogo" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-jogo" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="game-top">
+          <strong id="game-score">Pontos: 0</strong>
+          <button type="button" id="btn-reset-game" class="btn-retro raised">Zerar</button>
+        </div>
+        <div id="game-arena" class="sunken">
+          <button type="button" id="star-target" aria-label="Pegar estrela">⭐</button>
+        </div>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Diário -->
+    <section id="win-notas" class="window raised" style="top: 80px; left: 260px; width: 350px;">
+      <div class="window-header">
+        <span>📝 Meu Diário Secreto</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-notas" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-notas" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <textarea id="notepad-area" class="sunken" placeholder="Querido diário..."></textarea>
+        <button type="button" id="btn-salvar" class="btn-retro raised">Salvar no navegador</button>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Paint -->
+    <section id="win-paint" class="window raised" style="top: 50px; left: 230px; width: 420px;">
+      <div class="window-header">
+        <span>🎨 XuxaPaint</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-paint" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-paint" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="paint-toolbar">
+          <div class="color-palette" id="paint-colors">
+            <button type="button" class="color-swatch active" data-color="#ff1493" style="background: #ff1493;" title="Rosa Choque"></button>
+            <button type="button" class="color-swatch" data-color="#ffd700" style="background: #ffd700;" title="Amarelo Ouro"></button>
+            <button type="button" class="color-swatch" data-color="#00bfff" style="background: #00bfff;" title="Azul Céu"></button>
+            <button type="button" class="color-swatch" data-color="#8a2be2" style="background: #8a2be2;" title="Roxo"></button>
+            <button type="button" class="color-swatch" data-color="#00c853" style="background: #00c853;" title="Verde"></button>
+            <button type="button" class="color-swatch" data-color="#1a1a1a" style="background: #1a1a1a;" title="Preto"></button>
+          </div>
+          <label class="brush-control">
+            <span>Traço:</span>
+            <input type="range" id="paint-size" min="2" max="24" value="6" />
+          </label>
+        </div>
+
+        <canvas id="paint-canvas" class="sunken" width="380" height="200"></canvas>
+
+        <div class="paint-actions">
+          <button type="button" id="btn-eraser" class="btn-retro raised">🧹 Borracha</button>
+          <button type="button" id="btn-clear-paint" class="btn-retro raised">🗑️ Limpar</button>
+          <button type="button" id="btn-download-paint" class="btn-retro raised">💾 Baixar PNG</button>
+        </div>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+
+    <!-- Janela: Lixeira -->
+    <section id="win-lixeira" class="window raised" style="top: 110px; left: 280px; width: 340px;">
+      <div class="window-header">
+        <span>🗑️ Lixeira</span>
+        <div class="window-controls">
+          <button type="button" class="btn-min" data-min="win-lixeira" title="Minimizar">_</button>
+          <button type="button" class="btn-close" data-close="win-lixeira" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <ul id="trash-list" class="sunken trash-list">
+          <li>📄 trabalho_escola_FINAL_2.doc</li>
+          <li>💾 jogo_pirata_nao_abrir.exe</li>
+          <li>🖼️ foto_cabelo_maluco_2003.jpg</li>
+        </ul>
+        <div id="trash-msg" class="trash-msg">3 itens na lixeira.</div>
+        <button type="button" id="btn-empty-trash" class="btn-retro raised">🧹 Esvaziar Lixeira</button>
+      </div>
+      <div class="resize-handle" title="Arraste para redimensionar"></div>
+    </section>
+  </main>
+
+  <!-- Menu Iniciar -->
+  <nav id="start-menu" class="raised">
+    <div class="start-banner">🌈 XuxaOS 2000</div>
+    <ul class="start-list">
+      <li data-open="win-sobre">⭐ Meu PC</li>
+      <li data-open="win-recados">💌 Recadinhos</li>
+      <li data-open="win-sorte">🔮 Sorte do Dia</li>
+      <li data-open="win-jogo">🌟 Pegar Estrela</li>
+      <li data-open="win-notas">📝 Meu Diário</li>
+      <li data-open="win-paint">🎨 Paint</li>
+      <li data-open="win-lixeira">🗑️ Lixeira</li>
+      <li id="btn-mudar-fundo">🎨 Trocar Papel de Parede</li>
+      <li id="btn-toggle-crt">📺 Efeito Tela CRT</li>
+      <li id="btn-open-screensaver">✨ Proteção de Tela</li>
+    </ul>
+  </nav>
+
+  <!-- Barra de Tarefas -->
+  <footer id="taskbar" class="raised">
+    <button type="button" id="start-btn" class="raised">🌈 Iniciar</button>
+    <div id="taskbar-windows"></div>
+    <div id="clock" class="sunken">00:00</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
